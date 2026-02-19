@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KDAF — Kenyan Diaspora Association of Florida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --terracotta: #C1440E;
+    --gold: #D4962A;
+    --gold-light: #F2C96B;
+    --cream: #F9F4EC;
+    --dark: #1A120B;
+    --forest: #2A4A30;
+    --warm-gray: #8C7B6B;
+    --sand: #E8D5B7;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(249,244,236,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212,150,42,0.2);
+    animation: fadeDown 0.8s ease both;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--dark);
+  }
+  .nav-logo span { color: var(--terracotta); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dark);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+  .nav-cta {
+    background: var(--terracotta);
+    color: #fff !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--dark) !important; color: #fff !important; }
+  .nav-cart-btn {
+    background: none;
+    border: 1.5px solid rgba(193,68,14,0.35);
+    color: var(--dark);
+    padding: 0.5rem 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .nav-cart-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+  .cart-bubble {
+    background: var(--terracotta);
+    color: #fff;
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  .nav-right-group { display: flex; align-items: center; gap: 0.8rem; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    background: var(--dark);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem 4rem;
+    position: relative;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4962A' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 1;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--cream);
+    margin-bottom: 2rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--sand);
+    margin-bottom: 3rem;
+    line-height: 1.6;
+    max-width: 380px;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--terracotta);
+    color: #fff;
+    padding: 1rem 2.2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid var(--terracotta);
+    transition: all 0.25s;
+  }
+  .btn-primary:hover { background: transparent; color: var(--terracotta); }
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    padding: 1rem 2.2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid rgba(249,244,236,0.3);
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    animation: fadeIn 1.2s ease 0.4s both;
+  }
+  .hero-right img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: sepia(20%) saturate(1.1);
+    transition: transform 8s ease;
+  }
+  .hero-right:hover img { transform: scale(1.04); }
+  .hero-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(26,18,11,0.7));
+    padding: 3rem 2rem 2rem;
+    color: #fff;
+  }
+  .hero-stat-row { display: flex; gap: 2.5rem; }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  /* MARQUEE */
+  .marquee-bar {
+    background: var(--terracotta);
+    padding: 0.8rem 0;
+    overflow: hidden;
+    display: flex;
+  }
+  .marquee-track {
+    display: flex; gap: 4rem; white-space: nowrap;
+    animation: marquee 25s linear infinite;
+  }
+  .marquee-item {
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .marquee-sep { color: var(--gold-light); }
+
+  /* ABOUT SECTION */
+  .about {
+    padding: 8rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 30px; height: 2px;
+    background: var(--terracotta);
+    display: inline-block;
+  }
+  .about-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .about-heading em { font-style: italic; color: var(--terracotta); }
+  .about-body {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #4A3728;
+    margin-bottom: 2.5rem;
+  }
+  .about-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+  }
+  .about-visual img {
+    width: 100%; height: 100%; object-fit: cover;
+    border-radius: 2px;
+  }
+  .about-badge {
+    position: absolute; bottom: -2rem; right: -2rem;
+    background: var(--gold);
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 8px 32px rgba(212,150,42,0.4);
+    animation: rotateBadge 20s linear infinite;
+  }
+  .about-badge-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900;
+    color: var(--dark);
+    line-height: 1;
+  }
+  .about-badge-sub {
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dark);
+    font-weight: 600;
+    text-align: center;
+    margin-top: 0.3rem;
+  }
+
+  /* PILLARS */
+  .pillars {
+    background: var(--dark);
+    padding: 7rem 3rem;
+  }
+  .pillars-inner { max-width: 1300px; margin: 0 auto; }
+  .pillars-header {
+    text-align: center; margin-bottom: 5rem;
+  }
+  .pillars-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .pillars-title em { color: var(--gold-light); font-style: italic; }
+  .pillars-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--warm-gray);
+  }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .pillar-card {
+    background: rgba(255,255,255,0.04);
+    padding: 3rem 2.5rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .pillar-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 0;
+    background: var(--terracotta);
+    transition: height 0.4s ease;
+  }
+  .pillar-card:hover::before { height: 100%; }
+  .pillar-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-4px); }
+  .pillar-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 900;
+    color: rgba(212,150,42,0.2);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .pillar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .pillar-desc {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: rgba(249,244,236,0.6);
+  }
+
+  /* MISSION/VISION */
+  .mv-section {
+    padding: 8rem 3rem;
+    max-width: 1300px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+  .mv-card {
+    padding: 3.5rem;
+    position: relative;
+  }
+  .mv-card.mission { background: var(--forest); color: var(--cream); }
+  .mv-card.vision { background: var(--sand); color: var(--dark); border: 2px solid var(--gold); }
+  .mv-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .mission .mv-label { color: var(--gold-light); }
+  .vision .mv-label { color: var(--terracotta); }
+  .mv-label::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: currentColor; opacity: 0.3;
+  }
+  .mv-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.7;
+  }
+  .mission .mv-text { color: rgba(249,244,236,0.9); }
+
+  /* EVENTS */
+  .events {
+    background: var(--cream);
+    padding: 7rem 3rem;
+    border-top: 1px solid rgba(138,123,107,0.2);
+  }
+  .events-inner { max-width: 1300px; margin: 0 auto; }
+  .events-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 4rem;
+  }
+  .events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .event-card {
+    border: 1px solid rgba(138,123,107,0.25);
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .event-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,18,11,0.12); }
+  .event-img { aspect-ratio: 3/2; overflow: hidden; position: relative; }
+  .event-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .event-card:hover .event-img img { transform: scale(1.06); }
+  .event-date-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    background: var(--terracotta);
+    color: #fff; padding: 0.4rem 0.8rem;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .event-body { padding: 2rem; }
+  .event-category {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+  .event-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+  .event-desc { font-size: 0.9rem; color: var(--warm-gray); line-height: 1.65; margin-bottom: 1.5rem; }
+  .event-link {
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--dark); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: gap 0.2s;
+  }
+  .event-link:hover { gap: 0.9rem; color: var(--terracotta); }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    background: var(--dark);
+    padding: 8rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .testimonials::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 40rem; font-style: italic;
+    color: rgba(212,150,42,0.04);
+    position: absolute; top: -8rem; left: -2rem;
+    line-height: 1; pointer-events: none;
+  }
+  .testimonials-inner { max-width: 1300px; margin: 0 auto; position: relative; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
+  .testimonial-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 2.5rem;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .testimonial-card:hover { background: rgba(255,255,255,0.07); }
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(249,244,236,0.85);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .testimonial-author { font-weight: 600; color: var(--gold-light); font-size: 0.9rem; }
+  .testimonial-location { font-size: 0.8rem; color: var(--warm-gray); margin-top: 0.2rem; }
+
+  /* CTA */
+  .cta-section {
+    background: var(--terracotta);
+    padding: 7rem 3rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231A120B' fill-opacity='0.06'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .cta-title em { font-style: italic; color: var(--gold-light); }
+  .cta-sub { font-size: 1.1rem; color: rgba(255,255,255,0.8); margin-bottom: 3rem; position: relative; }
+  .cta-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-white {
+    background: #fff; color: var(--terracotta);
+    padding: 1rem 2.5rem;
+    font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; border: 2px solid #fff;
+    transition: all 0.25s;
+  }
+  .btn-white:hover { background: transparent; color: #fff; }
+  .btn-ghost {
+    background: transparent; color: #fff;
+    padding: 1rem 2.5rem;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; border: 2px solid rgba(255,255,255,0.5);
+    transition: all 0.25s;
+  }
+  .btn-ghost:hover { border-color: #fff; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 5rem 3rem 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-inner {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem; margin-bottom: 4rem;
+  }
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 900;
+    color: var(--cream); margin-bottom: 0.3rem;
+  }
+  .footer-brand-name span { color: var(--terracotta); }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--warm-gray);
+    font-size: 1rem; margin-bottom: 1.5rem;
+  }
+  .footer-contact p { color: rgba(249,244,236,0.55); font-size: 0.9rem; line-height: 2; }
+  .footer-col-title {
+    font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 1.5rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.8rem; }
+  .footer-col a {
+    color: rgba(249,244,236,0.55); font-size: 0.9rem;
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .footer-copy { color: rgba(249,244,236,0.35); font-size: 0.82rem; }
+  .footer-motto {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes rotateBadge { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── CART DRAWER ── */
+  .cart-overlay { position:fixed;inset:0;background:rgba(26,18,11,0.55);z-index:400;opacity:0;pointer-events:none;transition:opacity 0.3s;backdrop-filter:blur(4px); }
+  .cart-overlay.open { opacity:1;pointer-events:all; }
+  .cart-drawer { position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100vw;background:var(--cream);border-left:1px solid var(--sand);z-index:401;transform:translateX(100%);transition:transform 0.42s cubic-bezier(0.16,1,0.3,1);display:flex;flex-direction:column; }
+  .cart-drawer.open { transform:translateX(0); }
+  .cart-header { padding:1.8rem 2rem;border-bottom:1px solid var(--sand);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;background:var(--cream); }
+  .cart-header-left { display:flex;align-items:center;gap:0.8rem; }
+  .cart-title { font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700; }
+  .cart-count-pill { background:var(--terracotta);color:#fff;border-radius:20px;padding:0.15rem 0.65rem;font-size:0.72rem;font-weight:600; }
+  .cart-close-btn { background:none;border:1.5px solid var(--sand);color:var(--dark);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s; }
+  .cart-close-btn:hover { background:var(--terracotta);border-color:var(--terracotta);color:#fff; }
+  .cart-body { flex:1;overflow-y:auto;padding:1.5rem 2rem; }
+  .cart-body::-webkit-scrollbar { width:4px; }
+  .cart-body::-webkit-scrollbar-thumb { background:var(--sand);border-radius:2px; }
+  .cart-empty-state { text-align:center;padding:4rem 1rem;color:var(--warm-gray); }
+  .cart-empty-state span { font-size:3rem;display:block;margin-bottom:1rem; }
+  .cart-empty-state p { font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem; }
+  .cart-item { display:flex;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--sand); }
+  .cart-item-thumb { width:68px;height:68px;object-fit:cover;flex-shrink:0;border:1px solid var(--sand); }
+  .cart-item-thumb-icon { width:68px;height:68px;flex-shrink:0;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:2rem;border:1px solid rgba(212,150,42,0.2); }
+  .cart-item-details { flex:1;min-width:0; }
+  .cart-item-name { font-size:0.9rem;font-weight:600;margin-bottom:0.2rem;line-height:1.3; }
+  .cart-item-cat { font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--warm-gray);margin-bottom:0.5rem; }
+  .cart-item-price { font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--terracotta); }
+  .cart-item-controls { display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem; }
+  .qty-btn { background:none;border:1px solid var(--sand);color:var(--dark);width:26px;height:26px;cursor:pointer;font-size:0.9rem;display:flex;align-items:center;justify-content:center;transition:all 0.15s; }
+  .qty-btn:hover { background:var(--terracotta);border-color:var(--terracotta);color:#fff; }
+  .qty-num { font-size:0.85rem;font-weight:600;width:28px;text-align:center; }
+  .cart-item-remove { margin-left:auto;background:none;border:none;color:var(--warm-gray);cursor:pointer;font-size:0.75rem;transition:color 0.2s;font-family:'DM Sans',sans-serif; }
+  .cart-item-remove:hover { color:var(--terracotta); }
+  .cart-footer { padding:1.5rem 2rem;border-top:1px solid var(--sand);background:var(--cream);flex-shrink:0; }
+  .cart-subtotal-row { display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.6rem; }
+  .cart-subtotal-label { font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--warm-gray); }
+  .cart-subtotal-amt { font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--dark); }
+  .cart-note-text { font-size:0.72rem;color:var(--warm-gray);line-height:1.6;margin-bottom:1.2rem;font-family:'Cormorant Garamond',serif;font-style:italic; }
+  .cart-checkout-btn { width:100%;background:var(--terracotta);color:#fff;border:2px solid var(--terracotta);padding:1rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.25s; }
+  .cart-checkout-btn:hover { background:var(--dark);border-color:var(--dark); }
+  .cart-continue-link { display:block;text-align:center;margin-top:1rem;font-size:0.8rem;color:var(--warm-gray);cursor:pointer;text-decoration:underline;transition:color 0.2s; }
+  .cart-continue-link:hover { color:var(--terracotta); }
+
+  /* ── TOAST ── */
+  .toast-notif { position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(120px);background:var(--dark);color:var(--cream);padding:0.9rem 2rem;font-size:0.85rem;font-weight:500;z-index:600;transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);box-shadow:0 8px 32px rgba(26,18,11,0.2);white-space:nowrap;border-left:4px solid var(--terracotta); }
+  .toast-notif.show { transform:translateX(-50%) translateY(0); }
+
+  /* ── SHOP SECTION ── */
+  .shop-section { padding:8rem 3rem;background:var(--cream);border-top:1px solid var(--sand); }
+  .shop-inner { max-width:1300px;margin:0 auto; }
+  .shop-header { display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem; }
+  .shop-filters { display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:3.5rem; }
+  .filter-pill { background:none;border:1.5px solid var(--sand);color:var(--warm-gray);padding:0.45rem 1.2rem;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;border-radius:20px; }
+  .filter-pill:hover,.filter-pill.active { background:var(--dark);border-color:var(--dark);color:var(--cream); }
+  .shop-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem; }
+  .product-card { background:#fff;border:1px solid var(--sand);position:relative;transition:all 0.3s;overflow:hidden; }
+  .product-card:hover { transform:translateY(-5px);box-shadow:0 16px 48px rgba(26,18,11,0.1);border-color:rgba(193,68,14,0.25); }
+  .product-badge { position:absolute;top:0.9rem;left:0.9rem;z-index:2;font-size:0.62rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.75rem; }
+  .badge-new { background:var(--terracotta);color:#fff; }
+  .badge-popular { background:var(--gold);color:#fff; }
+  .badge-event { background:var(--forest);color:#fff; }
+  .badge-free { background:var(--sand);color:var(--dark);border:1px solid rgba(212,150,42,0.4); }
+  .product-thumb { aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--sand);font-size:3.5rem;position:relative;overflow:hidden; }
+  .product-thumb img { width:100%;height:100%;object-fit:cover; }
+  .product-thumb-overlay { position:absolute;inset:0;background:rgba(193,68,14,0.9);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.25s; }
+  .product-card:hover .product-thumb-overlay { opacity:1; }
+  .quick-add-btn { background:none;border:2px solid #fff;color:#fff;padding:0.6rem 1.2rem;font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s; }
+  .quick-add-btn:hover { background:#fff;color:var(--terracotta); }
+  .product-info { padding:1.4rem; }
+  .product-cat { font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--terracotta);font-weight:600;margin-bottom:0.4rem; }
+  .product-name { font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;line-height:1.3;margin-bottom:0.6rem; }
+  .product-desc { font-size:0.82rem;color:var(--warm-gray);line-height:1.6;margin-bottom:1.2rem;font-family:'Cormorant Garamond',serif;font-style:italic; }
+  .product-footer { display:flex;align-items:center;justify-content:space-between; }
+  .product-price { font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--dark); }
+  .product-price.is-free { color:var(--forest); }
+  .add-btn { background:var(--dark);color:var(--cream);border:none;padding:0.55rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:0.4rem; }
+  .add-btn:hover { background:var(--terracotta); }
+  .add-btn.added { background:var(--forest); }
+
+  /* ── CHECKOUT MODAL ── */
+  .modal-overlay { position:fixed;inset:0;background:rgba(26,18,11,0.7);z-index:600;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;backdrop-filter:blur(6px);padding:1rem; }
+  .modal-overlay.open { opacity:1;pointer-events:all; }
+  .modal-box { background:var(--cream);width:min(640px,100%);max-height:90vh;overflow-y:auto;position:relative;animation:fadeUp 0.4s ease; }
+  .modal-box::-webkit-scrollbar { width:4px; }
+  .modal-box::-webkit-scrollbar-thumb { background:var(--sand); }
+  .modal-top { background:var(--dark);padding:2rem 2.5rem;display:flex;justify-content:space-between;align-items:center; }
+  .modal-top-title { font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--cream); }
+  .modal-close-x { background:none;border:1.5px solid rgba(249,244,236,0.3);color:var(--cream);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s; }
+  .modal-close-x:hover { background:var(--terracotta);border-color:var(--terracotta); }
+  .modal-body { padding:2.5rem; }
+  .modal-section-title { font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:1.2rem;color:var(--dark);padding-bottom:0.6rem;border-bottom:1px solid var(--sand); }
+  .form-2col { display:grid;grid-template-columns:1fr 1fr;gap:1rem; }
+  .form-group { margin-bottom:1rem; }
+  .form-label { display:block;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--warm-gray);margin-bottom:0.5rem;font-weight:600; }
+  .form-input { width:100%;background:#fff;border:1.5px solid var(--sand);color:var(--dark);padding:0.85rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;transition:border-color 0.2s;outline:none; }
+  .form-input:focus { border-color:var(--terracotta); }
+  .order-summary-box { background:#fff;border:1px solid var(--sand);padding:1.5rem;margin:1.5rem 0; }
+  .order-line { display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:1px solid var(--sand);font-size:0.88rem; }
+  .order-line:last-child { border-bottom:none; }
+  .order-line-name { color:var(--dark);font-weight:500; }
+  .order-line-price { font-weight:600;color:var(--dark); }
+  .order-total-row { display:flex;justify-content:space-between;align-items:baseline;padding-top:1rem;margin-top:0.5rem;border-top:2px solid var(--dark); }
+  .order-total-label { font-size:0.85rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--warm-gray); }
+  .order-total-amt { font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--dark); }
+  .modal-submit-btn { width:100%;background:var(--terracotta);color:#fff;border:2px solid var(--terracotta);padding:1.1rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.25s;margin-top:0.5rem; }
+  .modal-submit-btn:hover { background:var(--dark);border-color:var(--dark); }
+  .modal-disclaimer { font-size:0.7rem;color:var(--warm-gray);text-align:center;margin-top:0.8rem;font-family:'Cormorant Garamond',serif;font-style:italic; }
+  .success-pane { text-align:center;padding:4rem 2rem; }
+  .success-pane .big-check { font-size:4rem;display:block;margin-bottom:1.5rem; }
+  .success-pane h3 { font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:1rem;color:var(--forest); }
+  .success-pane p { font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--warm-gray);line-height:1.7;margin-bottom:2rem; }
+
+  /* ── EVENT TICKET BUTTONS ── */
+  .event-ticket-btn { width:100%;background:var(--dark);color:var(--cream);border:none;padding:0.85rem;font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;margin-top:1rem;display:block; }
+  .event-ticket-btn:hover { background:var(--terracotta); }
+  .event-ticket-btn.in-cart { background:var(--forest); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { aspect-ratio: 4/3; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about, .mv-section { grid-template-columns: 1fr; gap: 3rem; }
+    .pillars-grid, .events-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .about { padding: 5rem 1.5rem; }
+    .pillars, .events, .testimonials, .cta-section { padding: 5rem 1.5rem; }
+    .shop-grid { grid-template-columns: repeat(2,1fr); }
+    .shop-section { padding: 5rem 1.5rem; }
+    .form-2col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 500px) {
+    .shop-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">KDA<span>F</span></div>
+  <ul class="nav-links">
+    <li><a href="#">About</a></li>
+    <li><a href="#">Events</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Leadership</a></li>
+    <li><a href="#">Media</a></li>
+    <li><a href="#shop" class="nav-cta">Join Us</a></li>
+  </ul>
+  <div class="nav-right-group">
+    <button class="nav-cart-btn" onclick="openCart()">
+      🛒 Cart <span class="cart-bubble" id="cartBubble">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast-notif" id="toastNotif"></div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <div class="cart-header-left">
+      <span class="cart-title">Your Cart</span>
+      <span class="cart-count-pill" id="cartCountPill">0 items</span>
+    </div>
+    <button class="cart-close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty-state">
+      <span>🛒</span>
+      <p>Your cart is empty.<br>Browse memberships, events & merch below.</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooterEl" style="display:none">
+    <div class="cart-subtotal-row">
+      <span class="cart-subtotal-label">Subtotal</span>
+      <span class="cart-subtotal-amt" id="cartSubtotal">$0.00</span>
+    </div>
+    <p class="cart-note-text">Membership fees support KDAF operations. Event ticket proceeds go toward events. All donations are tax-deductible.</p>
+    <button class="cart-checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>
+    <span class="cart-continue-link" onclick="closeCart()">Continue browsing</span>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal-box" id="checkoutBox">
+    <div class="modal-top">
+      <span class="modal-top-title">Secure Checkout</span>
+      <button class="modal-close-x" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="modal-body" id="checkoutFormArea">
+      <p class="modal-section-title">Your Details</p>
+      <div class="form-2col">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="Amara" id="f-first">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="Njoroge" id="f-last">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="you@email.com" id="f-email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input class="form-input" type="tel" placeholder="+1 (407) 000-0000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">City, State</label>
+        <input class="form-input" type="text" placeholder="Orlando, FL">
+      </div>
+
+      <p class="modal-section-title" style="margin-top:1.5rem">Order Summary</p>
+      <div class="order-summary-box" id="orderSummaryBox"></div>
+
+      <p class="modal-section-title" style="margin-top:1.5rem">Payment</p>
+      <div class="form-group">
+        <label class="form-label">Card Number</label>
+        <input class="form-input" type="text" placeholder="4242 4242 4242 4242" maxlength="19" id="f-card">
+      </div>
+      <div class="form-2col">
+        <div class="form-group">
+          <label class="form-label">Expiry</label>
+          <input class="form-input" type="text" placeholder="MM / YY" maxlength="7" id="f-exp">
+        </div>
+        <div class="form-group">
+          <label class="form-label">CVC</label>
+          <input class="form-input" type="text" placeholder="123" maxlength="3">
+        </div>
+      </div>
+      <button class="modal-submit-btn" onclick="processPayment()">Complete Order →</button>
+      <p class="modal-disclaimer">✦ Demo only — no real payment is processed ✦</p>
+    </div>
+    <div id="checkoutSuccessArea" style="display:none">
+      <div class="success-pane">
+        <span class="big-check">🎉</span>
+        <h3>Asante sana!</h3>
+        <p>Your order has been received. A confirmation will be sent to your email shortly. Welcome to the KDAF family!</p>
+        <button class="btn-primary" onclick="closeCheckout()" style="border:none;cursor:pointer">Back to Site →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Est. 2022 · Orlando, Florida</p>
+    <h1 class="hero-title">
+      Rooted in<br>
+      Kenya,<br>
+      <em>Growing</em><br>
+      in Florida
+    </h1>
+    <p class="hero-tagline">Uniting Kenyans across the Sunshine State through community, culture, and compassion.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Become a Member</a>
+      <a href="#" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.squarespace-cdn.com/content/v1/643ab1b3bbb733671a21b01e/8b80adc1-8cf7-44f6-96ac-86875db4b817/0N7A8195-Enhanced-NR.jpg" alt="KDAF Community">
+    <div class="hero-overlay">
+      <div class="hero-stat-row">
+        <div class="hero-stat">
+          <span class="hero-stat-num">500+</span>
+          <span class="hero-stat-label">Members</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">3+</span>
+          <span class="hero-stat-label">Years Active</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">FL</span>
+          <span class="hero-stat-label">Statewide</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Unity <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Diversity <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Integrity <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Community Development <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Cultural Heritage <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Settlement Services <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Empowerment <span class="marquee-sep">✦</span></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item">Unity <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Diversity <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Integrity <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Community Development <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Cultural Heritage <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Settlement Services <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Empowerment <span class="marquee-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-visual reveal">
+    <img src="https://images.squarespace-cdn.com/content/v1/643ab1b3bbb733671a21b01e/c38b0f92-b66a-4016-ae2b-d194a284ed77/WhatsApp+Image+2023-05-31+at+15.22.26.jpg" alt="KDAF community gathering">
+    <div class="about-badge">
+      <span class="about-badge-text">2022</span>
+      <span class="about-badge-sub">Founded<br>in FL</span>
+    </div>
+  </div>
+  <div class="about-content reveal">
+    <p class="section-label">Who We Are</p>
+    <h2 class="about-heading">A <em>home away</em> from home for Kenyans in Florida</h2>
+    <p class="about-body">
+      KDAF is a Florida-based nonprofit, non-political and non-religious organization committed to promoting community development, settlement and adjustment programs, and preserving the rich cultural heritage of Kenyans in Florida and across the United States.
+    </p>
+    <p class="about-body">
+      We work in partnership with Kenyan Diaspora organizations, American institutions, donors, and supporters to drive international development and charitable grassroots projects that make a real difference.
+    </p>
+    <a href="#" class="btn-primary">Learn More About KDAF</a>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars">
+  <div class="pillars-inner">
+    <div class="pillars-header reveal">
+      <p class="section-label" style="justify-content: center; color: var(--gold);">What We Do</p>
+      <h2 class="pillars-title">Our <em>Goals &</em> Services</h2>
+      <p class="pillars-sub">Steering, initiating, and advocating for a stronger community</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card reveal">
+        <span class="pillar-num">01</span>
+        <h3 class="pillar-title">Social Well-being</h3>
+        <p class="pillar-desc">Championing affordable social and educational events that bring our community together and create lasting bonds across generations.</p>
+      </div>
+      <div class="pillar-card reveal">
+        <span class="pillar-num">02</span>
+        <h3 class="pillar-title">Settlement Support</h3>
+        <p class="pillar-desc">Assisting in the acculturation and mentorship of new Kenyan immigrants and students with counseling, education, and integration services.</p>
+      </div>
+      <div class="pillar-card reveal">
+        <span class="pillar-num">03</span>
+        <h3 class="pillar-title">Civic Engagement</h3>
+        <p class="pillar-desc">Updating Kenyans on political, social, and economic issues through town hall meetings with dignitaries, businesses, and community leaders.</p>
+      </div>
+      <div class="pillar-card reveal">
+        <span class="pillar-num">04</span>
+        <h3 class="pillar-title">Consular Services</h3>
+        <p class="pillar-desc">Facilitating access to Kenyan Embassy services right here in Florida — from passport renewal to legal documentation support.</p>
+      </div>
+      <div class="pillar-card reveal">
+        <span class="pillar-num">05</span>
+        <h3 class="pillar-title">Youth & Women</h3>
+        <p class="pillar-desc">Empowering young people and women through education, business support networks, and opportunities that eliminate systemic barriers.</p>
+      </div>
+      <div class="pillar-card reveal">
+        <span class="pillar-num">06</span>
+        <h3 class="pillar-title">Cultural Preservation</h3>
+        <p class="pillar-desc">Celebrating and preserving Kenya's vibrant cultural heritage through events, gatherings, and shared traditions that keep our roots alive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section style="padding: 8rem 3rem; background: var(--cream);">
+  <div style="max-width: 1300px; margin: 0 auto;">
+    <div style="text-align:center; margin-bottom: 4rem;" class="reveal">
+      <p class="section-label" style="justify-content: center;">Our Foundation</p>
+      <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(2rem,4vw,3rem); font-weight:700;">Guided by <em style="color:var(--terracotta); font-style:italic;">Purpose</em></h2>
+    </div>
+    <div class="mv-section" style="padding: 0;">
+      <div class="mv-card mission reveal">
+        <p class="mv-label">Our Mission</p>
+        <p class="mv-text">To unite, uplift and empower Kenyans in Florida and to make a lasting impact in our community — one family at a time.</p>
+      </div>
+      <div class="mv-card vision reveal">
+        <p class="mv-label">Our Vision</p>
+        <p class="mv-text">To be an exemplary social-economic and soft-landing group for every Kenyan arriving in Florida, ensuring no one walks alone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="shop-section" id="shop">
+  <div class="shop-inner">
+    <div class="shop-header reveal">
+      <div>
+        <p class="section-label">KDAF Store</p>
+        <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;">Join, Give &amp; <em style="color:var(--terracotta);font-style:italic;">Support</em></h2>
+      </div>
+      <a href="#" style="font-size:0.82rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--dark);text-decoration:none;border-bottom:2px solid var(--terracotta);padding-bottom:2px;">View All →</a>
+    </div>
+    <div class="shop-filters reveal" id="shopFilters">
+      <button class="filter-pill active" onclick="filterProducts('all',this)">All</button>
+      <button class="filter-pill" onclick="filterProducts('membership',this)">Memberships</button>
+      <button class="filter-pill" onclick="filterProducts('donation',this)">Donations</button>
+      <button class="filter-pill" onclick="filterProducts('merch',this)">Merch</button>
+      <button class="filter-pill" onclick="filterProducts('event',this)">Event Tickets</button>
+    </div>
+    <div class="shop-grid">
+
+      <!-- Individual Membership -->
+      <div class="product-card reveal" data-cat="membership">
+        <span class="product-badge badge-popular">Popular</span>
+        <div class="product-thumb">🌍
+          <div class="product-thumb-overlay">
+            <button class="quick-add-btn" onclick="addToCart({id:'mem-ind',name:'Annual Membership — Individual',price:75,cat:'Membership',icon:'🌍'})">Quick Add</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Membership</p>
+          <h3 class="product-name">Annual Member — Individual</h3>
+          <p class="product-desc">Full access to KDAF events, consular services, support network and member benefits for 12 months.</p>
+          <div class="product-footer">
+            <span class="product-price">$75<small style="font-size:0.65rem;color:var(--warm-gray)">/yr</small></span>
+            <button class="add-btn" onclick="addToCart({id:'mem-ind',name:'Annual Membership — Individual',price:75,cat:'Membership',icon:'🌍'})">Add +</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Family Membership -->
+      <div class="product-card reveal" data-cat="membership">
+        <span class="product-badge badge-new">Family</span>
+        <div class="product-thumb" style="background:var(--sand)">👨‍👩‍👧‍👦
+          <div class="product-thumb-overlay">
+            <button class="quick-add-btn" onclick="addToCart({id:'mem-fam',name:'Annual Membership — Family',price:120,cat:'Membership',icon:'👨‍👩‍👧‍👦'})">Quick Add</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Membership</p>
+          <h3 class="product-name">Annual Member — Family</h3>
+          <p class="product-desc">Cover your entire household. Full benefits for up to 4 family members including youth programmes.</p>
+          <div class="product-footer">
+            <span class="product-price">$120<small style="font-size:0.65rem;color:var(--warm-gray)">/yr</small></span>
+            <button class="add-btn" onclick="addToCart({id:'mem-fam',name:'Annual Membership — Family',price:120,cat:'Membership',icon:'👨‍👩‍👧‍👦'})">Add +</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gala Ticket -->
+      <div class="product-card reveal" data-cat="event">
+        <span class="product-badge badge-event">Event</span>
+        <div class="product-thumb" style="padding:0;overflow:hidden">
+          <img src="https://images.squarespace-cdn.com/content/v1/643ab1b3bbb733671a21b01e/95f21943-6b26-4427-946f-17700df00998/PHOTO-2024-09-23-11-12-38.jpg" alt="Gala" style="width:100%;height:100%;object-fit:cover">
+          <div class="product-thumb-overlay">
+            <button class="quick-add-btn" onclick="addToCart({id:'tkt-gala',name:'Bridging Borders Gala Ticket',price:85,cat:'Event Ticket',icon:'🎟️'})">Quick Add</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Event Ticket</p>
+          <h3 class="product-name">Bridging Borders Gala 2025</h3>
+          <p class="product-desc">Annual conference & gala dinner. Black-tie optional. Nov 30, 2025 — Orlando, FL.</p>
+          <div class="product-footer">
+            <span class="product-price">$85</span>
+            <button class="add-btn" onclick="addToCart({id:'tkt-gala',name:'Bridging Borders Gala Ticket',price:85,cat:'Event Ticket',icon:'🎟️'})">Add +</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Consular Day -->
+      <div class="product-card reveal" data-cat="event">
+        <span class="product-badge badge-free">Free</span>
+        <div class="product-thumb" style="padding:0;overflow:hidden">
+          <img src="https://images.squarespace-cdn.com/content/v1/643ab1b3bbb733671a21b01e/1715127223974-QHOMMAVU3DQ57HDAC3CS/319736073_122176380714037_7947257837527549580_n.jpg" alt="Consular Day" style="width:100%;height:100%;object-fit:cover">
+          <div class="product-thumb-overlay">
+            <button class="quick-add-btn" onclick="addToCart({id:'tkt-consular',name:'Consular Services Day — Registration',price:0,cat:'Event Ticket',icon:'📋'})">Quick Add</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Event Ticket</p>
+          <h3 class="product-name">Consular Services Day</h3>
+          <p class="product-desc">Reserve your spot for the next Kenyan Embassy services drive. Passports, notarizations & more.</p>
+          <div class="product-footer">
+            <span class="product-price is-free">FREE</span>
+            <button class="add-btn" onclick="addToCart({id:'tkt-consular',name:'Consular Services Day — Registration',price:0,cat:'Event Ticket',icon:'📋'})">Reserve +</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Donation $25 -->
+      <div class="product-card reveal" data-cat="donation">
+        <div class="product-thumb" style="background:#FFF3E0">❤️
+          <div class="product-thumb-overlay">
+            <button class="quick-add-btn" onclick="addToCart({id:'don-25',name:'Community Fund Donation',price:25,cat:'Donation',icon:'❤️'})">Quick Add</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Donation</p>
+          <h3 class="product-name">Community Fund — $25</h3>
+          <p class="product-desc">Support settlement services, emergency relief and consular access drives for Kenyan families in Florida.</p>
+          <div class="product-footer">
+            <span class="product-price">$25</span>
+            <button class="add-btn" onclick="addToCart({id:'don-25',name:'Community Fund Donation',price:25,cat:'Donation',icon:'❤️'})">Donate +</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Donation $100 -->
+      <div class="product-card reveal" data-cat="donation">
+        <div class="product-thumb" style="background:#E8F5E9">🏫
+          <div class="product-thumb-overlay">
+            <button class="quick-add-btn" onclick="addToCart({id:'don-100',name:'Youth Education Fund',price:100,cat:'Donation',icon:'🏫'})">Quick Add</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Donation</p>
+          <h3 class="product-name">Youth Education Fund — $100</h3>
+          <p class="product-desc">Sponsor scholarships and mentorship for Kenyan youth in Florida. Fully tax-deductible.</p>
+          <div class="product-footer">
+            <span class="product-price">$100</span>
+            <button class="add-btn" onclick="addToCart({id:'don-100',name:'Youth Education Fund',price:100,cat:'Donation',icon:'🏫'})">Donate +</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- T-Shirt -->
+      <div class="product-card reveal" data-cat="merch">
+        <span class="product-badge badge-new">New</span>
+        <div class="product-thumb" style="background:#2A4A30;color:var(--sand)">👕
+          <div class="product-thumb-overlay">
+            <button class="quick-add-btn" onclick="addToCart({id:'merch-tee',name:'KDAF Heritage T-Shirt',price:35,cat:'Merchandise',icon:'👕'})">Quick Add</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Merchandise</p>
+          <h3 class="product-name">KDAF Heritage T-Shirt</h3>
+          <p class="product-desc">Premium organic cotton. "Unity. Diversity. Integrity." — unisex, sizes S–2XL. Forest green & gold.</p>
+          <div class="product-footer">
+            <span class="product-price">$35</span>
+            <button class="add-btn" onclick="addToCart({id:'merch-tee',name:'KDAF Heritage T-Shirt',price:35,cat:'Merchandise',icon:'👕'})">Add +</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cap -->
+      <div class="product-card reveal" data-cat="merch">
+        <div class="product-thumb" style="background:var(--dark);color:var(--gold-light)">🧢
+          <div class="product-thumb-overlay">
+            <button class="quick-add-btn" onclick="addToCart({id:'merch-cap',name:'KDAF Snapback Cap',price:28,cat:'Merchandise',icon:'🧢'})">Quick Add</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Merchandise</p>
+          <h3 class="product-name">KDAF Snapback Cap</h3>
+          <p class="product-desc">Embroidered KDAF crest, terracotta & gold colourway. One size, adjustable snapback.</p>
+          <div class="product-footer">
+            <span class="product-price">$28</span>
+            <button class="add-btn" onclick="addToCart({id:'merch-cap',name:'KDAF Snapback Cap',price:28,cat:'Merchandise',icon:'🧢'})">Add +</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events">
+  <div class="events-inner">
+    <div class="events-header reveal">
+      <div>
+        <p class="section-label">Community Calendar</p>
+        <h2 style="font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3rem); font-weight:700;">Upcoming <em style="color:var(--terracotta); font-style:italic;">Events</em></h2>
+      </div>
+      <a href="#" style="font-size:0.82rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--dark); text-decoration:none; border-bottom: 2px solid var(--terracotta); padding-bottom:2px;">View All Events →</a>
+    </div>
+    <div class="events-grid">
+      <div class="event-card reveal">
+        <div class="event-img">
+          <img src="https://images.squarespace-cdn.com/content/v1/643ab1b3bbb733671a21b01e/95f21943-6b26-4427-946f-17700df00998/PHOTO-2024-09-23-11-12-38.jpg" alt="Annual Conference">
+          <div class="event-date-badge">Nov 30</div>
+        </div>
+        <div class="event-body">
+          <p class="event-category">Annual Gala</p>
+          <h3 class="event-title">Bridging Borders Gala & Annual Conference</h3>
+          <p class="event-desc">Join us as we celebrate and strengthen our networking, social, and community bonds as a united KDAF family.</p>
+          <button class="event-ticket-btn" onclick="addToCart({id:'tkt-gala',name:'Bridging Borders Gala Ticket',price:85,cat:'Event Ticket',icon:'🎟️'});this.textContent='✓ Added to Cart';this.classList.add('in-cart')">Get Tickets — $85</button>
+        </div>
+      </div>
+      <div class="event-card reveal">
+        <div class="event-img">
+          <img src="https://images.squarespace-cdn.com/content/v1/643ab1b3bbb733671a21b01e/1715127223974-QHOMMAVU3DQ57HDAC3CS/319736073_122176380714037_7947257837527549580_n.jpg" alt="Community Gathering">
+          <div class="event-date-badge">TBD</div>
+        </div>
+        <div class="event-body">
+          <p class="event-category">Community</p>
+          <h3 class="event-title">Consular Services Day</h3>
+          <p class="event-desc">Embassy services brought right to your community — passports, legal documentation, and more.</p>
+          <button class="event-ticket-btn" onclick="addToCart({id:'tkt-consular',name:'Consular Services Day — Registration',price:0,cat:'Event Ticket',icon:'📋'});this.textContent='✓ Reserved';this.classList.add('in-cart')">Reserve Free Spot</button>
+        </div>
+      </div>
+      <div class="event-card reveal">
+        <div class="event-img">
+          <img src="https://images.squarespace-cdn.com/content/v1/643ab1b3bbb733671a21b01e/4c093ebb-6d9c-4e7c-ac92-44a0cfc7e1e4/0N7A6215-Enhanced-NR.jpg" alt="Cultural Event">
+          <div class="event-date-badge">Ongoing</div>
+        </div>
+        <div class="event-body">
+          <p class="event-category">Culture & Heritage</p>
+          <h3 class="event-title">Cultural Networking & Social Events</h3>
+          <p class="event-desc">Monthly gatherings across Florida to network, connect, and celebrate who we are together.</p>
+          <button class="event-ticket-btn" onclick="addToCart({id:'mem-ind',name:'Annual Membership — Individual',price:75,cat:'Membership',icon:'🌍'});this.textContent='✓ Membership Added';this.classList.add('in-cart')">Join as Member — $75</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <div class="reveal">
+      <p class="section-label" style="color: var(--gold);">Community Voices</p>
+      <h2 class="pillars-title" style="margin-top: 0.5rem;">What Our <em>Members Say</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <p class="testimonial-quote">"I am so glad our community got together through KDAF. This unity helped us receive Consular Services. Our son finally has a Kenyan Passport, after multiple attempts in Kenya."</p>
+        <p class="testimonial-author">Purity Gikunju</p>
+        <p class="testimonial-location">Florida</p>
+      </div>
+      <div class="testimonial-card reveal">
+        <p class="testimonial-quote">"KDAF touches the heart of many people and brings home closer. As a family faced with difficulty, KDAF leaders and community came through for us in a big way. Made the burden lighter and bearable."</p>
+        <p class="testimonial-author">Pastor Denis Tessot</p>
+        <p class="testimonial-location">Kissimmee, FL</p>
+      </div>
+      <div class="testimonial-card reveal">
+        <p class="testimonial-quote">"KDAF has allowed us to come together as a community — not only bringing resources but educating and uniting us. Looking forward to the future and what KDAF has in store."</p>
+        <p class="testimonial-author">Sheila</p>
+        <p class="testimonial-location">Florida</p>
+      </div>
+      <div class="testimonial-card reveal">
+        <p class="testimonial-quote">"The recent exercise done in conjunction with the Kenyan Embassy in DC was one of its kind — never happened before. Through KDAF, chapters throughout the country tapped into the same vision and received help."</p>
+        <p class="testimonial-author">Rose Oginga</p>
+        <p class="testimonial-location">Tampa, FL</p>
+      </div>
+      <div class="testimonial-card reveal">
+        <p class="testimonial-quote">"It was such a blessing to have these services brought right at home. May the Lord continue to bless the leadership abundantly."</p>
+        <p class="testimonial-author">Esther Torres</p>
+        <p class="testimonial-location">Orlando, FL</p>
+      </div>
+      <div class="testimonial-card reveal">
+        <p class="testimonial-quote">"It was well organized. I love how the local leadership are determined to make this chapter a place of excellence."</p>
+        <p class="testimonial-author">Vicky Achieng</p>
+        <p class="testimonial-location">Windermere, FL</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="cta-title reveal">Ready to Join <em>the Family?</em></h2>
+  <p class="cta-sub reveal">Become a member and be part of something greater than yourself.</p>
+  <div class="cta-buttons reveal">
+    <a href="#shop" class="btn-white">Become a Member</a>
+    <a href="#shop" class="btn-ghost">Make a Donation</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">KDA<span>F</span></div>
+      <p class="footer-tagline">Unity. Diversity. Integrity.</p>
+      <div class="footer-contact">
+        <p>P.O. Box 771055</p>
+        <p>Orlando, FL 32877-1055</p>
+        <p>+1 407-632-3189</p>
+      </div>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Organization</p>
+      <ul>
+        <li><a href="#">About KDAF</a></li>
+        <li><a href="#">Leadership</a></li>
+        <li><a href="#">Sponsors</a></li>
+        <li><a href="#">Media</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Services</p>
+      <ul>
+        <li><a href="#">Settlement Services</a></li>
+        <li><a href="#">Consular Access</a></li>
+        <li><a href="#">Helpful Links</a></li>
+        <li><a href="#">Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Connect</p>
+      <ul>
+        <li><a href="#">Join KDAF</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Make a Donation</a></li>
+        <li><a href="#">Member Portal</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 Kenyan Diaspora Association of Florida, Inc. All Rights Reserved.</p>
+    <p class="footer-motto">Karibu nyumbani — Welcome home.</p>
+    <p class="footer-motto">Design and Developed By Ravens Digital.</p>
+  </div>
+</footer>
+
+<script>
+  // ── SCROLL REVEAL ──────────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── CART STATE ──────────────────────────────────────────────
+  let cart = {};
+
+  function addToCart(product) {
+    if (cart[product.id]) {
+      cart[product.id].qty++;
+    } else {
+      cart[product.id] = { ...product, qty: 1 };
+    }
+    renderCart();
+    showToast(`${product.icon} "${product.name}" added to cart!`);
+    openCart();
+  }
+
+  function changeQty(id, delta) {
+    if (!cart[id]) return;
+    cart[id].qty += delta;
+    if (cart[id].qty <= 0) delete cart[id];
+    renderCart();
+  }
+
+  function removeItem(id) {
+    delete cart[id];
+    renderCart();
+  }
+
+  function renderCart() {
+    const items = Object.values(cart);
+    const totalQty = items.reduce((s, i) => s + i.qty, 0);
+    const totalPrice = items.reduce((s, i) => s + i.price * i.qty, 0);
+
+    // Update badges
+    document.getElementById('cartBubble').textContent = totalQty;
+    document.getElementById('cartCountPill').textContent = totalQty === 1 ? '1 item' : `${totalQty} items`;
+
+    const body = document.getElementById('cartBody');
+    const footer = document.getElementById('cartFooterEl');
+
+    if (items.length === 0) {
+      body.innerHTML = `<div class="cart-empty-state"><span>🛒</span><p>Your cart is empty.<br>Browse memberships, events &amp; merch below.</p></div>`;
+      footer.style.display = 'none';
+      return;
+    }
+
+    footer.style.display = 'block';
+    document.getElementById('cartSubtotal').textContent = totalPrice === 0 ? 'FREE' : `$${totalPrice.toFixed(2)}`;
+
+    body.innerHTML = items.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-thumb-icon">${item.icon}</div>
+        <div class="cart-item-details">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-cat">${item.cat}</div>
+          <div class="cart-item-price">${item.price === 0 ? 'FREE' : '$' + (item.price * item.qty).toFixed(2)}</div>
+          <div class="cart-item-controls">
+            <button class="qty-btn" onclick="changeQty('${item.id}',-1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${item.id}',1)">+</button>
+            <button class="cart-item-remove" onclick="removeItem('${item.id}')">remove ×</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openCart() {
+    document.getElementById('cartOverlay').classList.add('open');
+    document.getElementById('cartDrawer').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── TOAST ───────────────────────────────────────────────────
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toastNotif');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  // ── SHOP FILTER ─────────────────────────────────────────────
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.style.display = show ? 'block' : 'none';
+    });
+  }
+
+  // ── CHECKOUT ────────────────────────────────────────────────
+  function openCheckout() {
+    closeCart();
+    const items = Object.values(cart);
+    const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+
+    document.getElementById('orderSummaryBox').innerHTML = `
+      ${items.map(i => `
+        <div class="order-line">
+          <span class="order-line-name">${i.icon} ${i.name} <span style="color:var(--warm-gray)">×${i.qty}</span></span>
+          <span class="order-line-price">${i.price === 0 ? 'FREE' : '$' + (i.price * i.qty).toFixed(2)}</span>
+        </div>
+      `).join('')}
+      <div class="order-total-row">
+        <span class="order-total-label">Total</span>
+        <span class="order-total-amt">${total === 0 ? 'FREE' : '$' + total.toFixed(2)}</span>
+      </div>
+    `;
+
+    document.getElementById('checkoutFormArea').style.display = 'block';
+    document.getElementById('checkoutSuccessArea').style.display = 'none';
+    document.getElementById('checkoutOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCheckout() {
+    document.getElementById('checkoutOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function processPayment() {
+    document.getElementById('checkoutFormArea').style.display = 'none';
+    document.getElementById('checkoutSuccessArea').style.display = 'block';
+    cart = {};
+    renderCart();
+  }
+
+  // Close modal on overlay click
+  document.getElementById('checkoutOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeCheckout();
+  });
+
+  // Card number auto-formatting
+  document.addEventListener('DOMContentLoaded', () => {
+    const cardInput = document.getElementById('f-card');
+    if (cardInput) {
+      cardInput.addEventListener('input', function() {
+        let v = this.value.replace(/\D/g, '').substring(0, 16);
+        this.value = v.match(/.{1,4}/g)?.join(' ') || v;
+      });
+    }
+    const expInput = document.getElementById('f-exp');
+    if (expInput) {
+      expInput.addEventListener('input', function() {
+        let v = this.value.replace(/\D/g, '').substring(0, 4);
+        if (v.length >= 2) v = v.substring(0, 2) + ' / ' + v.substring(2);
+        this.value = v;
+      });
+    }
+  });
+</script>
+</body>
+</html>
